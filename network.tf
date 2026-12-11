@@ -11,6 +11,12 @@ module "network" {
       subnet_ip             = var.subnet_cidr
       subnet_region         = var.region
       subnet_private_access = true
+
+      # Rogo's Vanta test fails on any subnet without flow logs (SEC-1977).
+      subnet_flow_logs          = "true"
+      subnet_flow_logs_interval = "INTERVAL_5_SEC"
+      subnet_flow_logs_sampling = "1.0"
+      subnet_flow_logs_metadata = "INCLUDE_ALL_METADATA"
     },
     {
       subnet_name   = var.regional_proxy_subnet_name
