@@ -52,10 +52,25 @@ module "pg" {
   disk_autoresize       = true
   disk_autoresize_limit = 100
 
-  user_name     = local.db_user
-  user_password = random_string.db_password.result
+  enable_default_user = false
 
   depends_on = [module.private_service_access]
+}
+
+moved {
+  from = module.pg.google_sql_user.default[0]
+  to   = google_sql_user.reducto
+}
+
+resource "google_sql_user" "reducto" {
+  name                = local.db_user
+  project             = var.project_id
+  instance            = module.pg.instance_name
+  password_wo         = random_string.db_password.result
+  password_wo_version = parseint(substr(sha256(random_string.db_password.result), 0, 12), 16)
+  deletion_policy     = "DELETE"
+
+  depends_on = [module.pg]
 }
 
 
