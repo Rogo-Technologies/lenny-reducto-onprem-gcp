@@ -9,6 +9,10 @@ agents:
       env:
         - name: AWS_CA_BUNDLE
           value: /opt/datadog-agent/embedded/ssl/certs/cacert.pem
+    otelAgent:
+      env:
+        - name: DD_OTEL_STANDALONE
+          value: "false"
 
 clusterAgent:
   image:
